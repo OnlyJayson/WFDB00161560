@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="toolbar">
+    <h2>Customers</h2>
+    {% if can_create_customer %}
+        <a class="button" href="{% url 'finance_support:customer_create' %}">Add Customer</a>
+    {% endif %}
+</section>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Account</th>
+    </tr>
+    {% for customer in customers %}
+        <tr>
+            <td>{{ customer.name }}</td>
+            <td>{{ customer.email }}</td>
+            <td>{{ customer.phone }}</td>
+            <td>{{ customer.account_number }}</td>
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}

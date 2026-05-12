@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Delete Case</h2>
+<p>Are you sure you want to delete "{{ case.title }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button class="danger" type="submit">Delete</button>
+    <a class="button" href="{% url 'finance_support:case_detail' case.id %}">Cancel</a>
+</form>
+{% endblock %}

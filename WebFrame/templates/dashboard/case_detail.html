@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="toolbar">
+    <h2>{{ case.title }}</h2>
+    <div>
+        {% if can_edit_case %}
+            <a class="button" href="{% url 'finance_support:case_edit' case.id %}">Edit</a>
+        {% endif %}
+        {% if can_delete_this_case %}
+            <a class="button danger" href="{% url 'finance_support:case_delete' case.id %}">Delete</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="details">
+    <p><strong>Customer:</strong> {{ case.customer.name }} ({{ case.customer.account_number }})</p>
+    <p><strong>Email:</strong> {{ case.customer.email }}</p>
+    <p><strong>Product:</strong> {{ case.product|default:"Not selected" }}</p>
+    <p><strong>Category:</strong> {{ case.category }}</p>
+    <p><strong>Priority:</strong> {{ case.priority }}</p>
+    <p><strong>Status:</strong> {{ case.status }}</p>
+    <p><strong>Assigned to:</strong> {{ case.assigned_to|default:"Unassigned" }}</p>
+</section>
+
+<section>
+    <h3>Notes</h3>
+    {% for note in case.notes.all %}
+        <article class="note">
+            <p>{{ note.note }}</p>
+            <small>{{ note.author }} - {{ note.created_at }}</small>
+        </article>
+    {% empty %}
+        <p>No notes yet.</p>
+    {% endfor %}
+</section>
+
+<section>
+    <h3>Add Note</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save Note</button>
+    </form>
+</section>
+{% endblock %}

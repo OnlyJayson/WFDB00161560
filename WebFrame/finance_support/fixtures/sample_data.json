@@ -1,0 +1,192 @@
+[
+  {
+    "model": "auth.group",
+    "pk": 1,
+    "fields": {
+      "name": "Manager",
+      "permissions": []
+    }
+  },
+  {
+    "model": "auth.group",
+    "pk": 2,
+    "fields": {
+      "name": "Employee",
+      "permissions": []
+    }
+  },
+  {
+    "model": "auth.group",
+    "pk": 3,
+    "fields": {
+      "name": "Customer",
+      "permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$mRgKKTA9lf0RaU0LR5DEvP$yIKwxZ8tVOys4VoHBPxzlsSBom1vgPjtjCvzayXCXjg=",
+      "last_login": null,
+      "is_superuser": true,
+      "username": "admin",
+      "first_name": "Admin",
+      "last_name": "User",
+      "email": "admin@example.com",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2026-05-09T12:00:00Z",
+      "groups": [1],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$mRgKKTA9lf0RaU0LR5DEvP$yIKwxZ8tVOys4VoHBPxzlsSBom1vgPjtjCvzayXCXjg=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "manager",
+      "first_name": "Maya",
+      "last_name": "Manager",
+      "email": "manager@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-05-09T12:00:00Z",
+      "groups": [1],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$mRgKKTA9lf0RaU0LR5DEvP$yIKwxZ8tVOys4VoHBPxzlsSBom1vgPjtjCvzayXCXjg=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "employee",
+      "first_name": "Alex",
+      "last_name": "Employee",
+      "email": "employee@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-05-09T12:00:00Z",
+      "groups": [2],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$mRgKKTA9lf0RaU0LR5DEvP$yIKwxZ8tVOys4VoHBPxzlsSBom1vgPjtjCvzayXCXjg=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "customer",
+      "first_name": "Nora",
+      "last_name": "Customer",
+      "email": "nora@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-05-09T12:00:00Z",
+      "groups": [3],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "finance_support.customer",
+    "pk": 1,
+    "fields": {
+      "name": "Nora Walsh",
+      "email": "nora@example.com",
+      "phone": "0871112222",
+      "account_number": "ACC1001"
+    }
+  },
+  {
+    "model": "finance_support.customer",
+    "pk": 2,
+    "fields": {
+      "name": "Daniel Murphy",
+      "email": "daniel@example.com",
+      "phone": "0873334444",
+      "account_number": "ACC1002"
+    }
+  },
+  {
+    "model": "finance_support.product",
+    "pk": 1,
+    "fields": {
+      "name": "Current Account",
+      "description": "Everyday banking account"
+    }
+  },
+  {
+    "model": "finance_support.product",
+    "pk": 2,
+    "fields": {
+      "name": "Credit Card",
+      "description": "Customer credit card support"
+    }
+  },
+  {
+    "model": "finance_support.product",
+    "pk": 3,
+    "fields": {
+      "name": "Personal Loan",
+      "description": "Loan account queries"
+    }
+  },
+  {
+    "model": "finance_support.supportcase",
+    "pk": 1,
+    "fields": {
+      "customer": 1,
+      "product": 2,
+      "title": "Card payment declined",
+      "category": "Card",
+      "priority": "High",
+      "status": "Open",
+      "assigned_to": 3,
+      "created_at": "2026-05-09T12:00:00Z",
+      "updated_at": "2026-05-09T12:00:00Z"
+    }
+  },
+  {
+    "model": "finance_support.supportcase",
+    "pk": 2,
+    "fields": {
+      "customer": 2,
+      "product": 1,
+      "title": "Online banking password reset",
+      "category": "Online Banking",
+      "priority": "Medium",
+      "status": "In Progress",
+      "assigned_to": 3,
+      "created_at": "2026-05-09T12:00:00Z",
+      "updated_at": "2026-05-09T12:00:00Z"
+    }
+  },
+  {
+    "model": "finance_support.casenote",
+    "pk": 1,
+    "fields": {
+      "case": 1,
+      "author": 3,
+      "note": "Customer said the card was declined while shopping online.",
+      "created_at": "2026-05-09T12:00:00Z"
+    }
+  },
+  {
+    "model": "finance_support.casenote",
+    "pk": 2,
+    "fields": {
+      "case": 2,
+      "author": 2,
+      "note": "Password reset link sent to customer email.",
+      "created_at": "2026-05-09T12:00:00Z"
+    }
+  }
+]

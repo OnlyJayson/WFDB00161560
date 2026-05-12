@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="summary">
+    <div>
+        <strong>{{ open_cases }}</strong>
+        <span>Open cases</span>
+    </div>
+    <div>
+        <strong>{{ customers }}</strong>
+        <span>Customers</span>
+    </div>
+    <div>
+        <strong>{{ products }}</strong>
+        <span>Products</span>
+    </div>
+</section>
+
+<section class="toolbar">
+    <h2>Support Cases</h2>
+    {% if can_create_case %}
+        <a class="button" href="{% url 'finance_support:case_create' %}">New Case</a>
+    {% elif not can_manage %}
+        <a class="button" href="{% url 'finance_support:customer_case_create' %}">New Support Case</a>
+    {% endif %}
+</section>
+
+<form class="filters" method="get">
+    <input type="text" name="search" placeholder="Search case title" value="{{ search }}">
+    <select name="status">
+        <option value="">All status</option>
+        <option value="Open" {% if status == "Open" %}selected{% endif %}>Open</option>
+        <option value="In Progress" {% if status == "In Progress" %}selected{% endif %}>In Progress</option>
+        <option value="Closed" {% if status == "Closed" %}selected{% endif %}>Closed</option>
+    </select>
+    <button type="submit">Filter</button>
+</form>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Customer</th>
+        <th>Category</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Assigned</th>
+        <th></th>
+    </tr>
+    {% for case in cases %}
+        <tr>
+            <td><a href="{% url 'finance_support:case_detail' case.id %}">{{ case.title }}</a></td>
+            <td>{{ case.customer.name }}</td>
+            <td>{{ case.category }}</td>
+            <td>{{ case.priority }}</td>
+            <td>{{ case.status }}</td>
+            <td>{{ case.assigned_to|default:"Unassigned" }}</td>
+            <td>
+                {% if not can_manage %}
+                    <a href="{% url 'finance_support:case_delete' case.id %}">Delete</a>
+                {% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="7">No cases found.</td>
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}
